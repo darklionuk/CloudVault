@@ -85,7 +85,7 @@ export function FileGridPage() {
         {files.length === 0 ? (
           <EmptyState title="No files found" message="Try adjusting your filter." />
         ) : view === "grid" ? (
-          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+<div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
             {files.map((file) => (
               <FileCard
                 key={file.id}
