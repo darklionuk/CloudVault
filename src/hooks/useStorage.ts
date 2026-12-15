@@ -38,7 +38,7 @@ export function useStorage() {
       const path = `public/${folderId ? folderId + "/" : ""}${file.name}`;
       const { data, error } = await supabase.storage
         .from("cloudvault-files")
-      // @ts-ignore
+      // @ts-expect-error
         .upload(path, file, { cacheControl: "3600", upsert: false, abortSignal: ctrl.signal });
 
       if (error) throw error;
