@@ -1,0 +1,3 @@
+-- CLOUDVAULT — development seed data (Phase 01: empty).
+-- Seed data is for local/dev only and must never run in production.
+-- Real seed content arrives with Phase 03+ (demo folders/files for testing).

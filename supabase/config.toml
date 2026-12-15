@@ -1,0 +1,23 @@
+# CLOUDVAULT — Supabase CLI configuration
+# Docs: https://supabase.com/docs/guides/cli/config
+#
+# Phase 01: minimal config. The real project is created in Phase 03;
+# run `supabase link --project-ref <ref>` once the project exists.
+# NEVER put secrets in this file.
+
+project_id = "cloudvault"
+
+[api]
+port = 54321
+schemas = ["public", "graphql_public"]
+extra_search_path = ["public", "extensions"]
+max_rows = 1000
+
+[db]
+port = 54322
+major_version = 17
+
+[auth]
+site_url = "http://localhost:1420"
+additional_redirect_urls = ["http://localhost:1420"]
+enable_signup = true
