@@ -1,4 +1,3 @@
-import type { FileRecord } from "@/types/supabase";
 
 export interface VersionItem {
   id: string;

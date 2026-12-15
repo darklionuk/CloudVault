@@ -1,5 +1,5 @@
-import { Clock, Download, RotateCcw } from "lucide-react";
-import { Badge, RatingStars } from "@/components/ui";
+import { RotateCcw } from "lucide-react";
+import { Badge } from "@/components/ui";
 import type { VersionItem } from "@/types/realtime";
 import { formatDate } from "@/lib/format";
 
