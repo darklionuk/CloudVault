@@ -1,0 +1,1 @@
+Storage bucket 'cloudvault-files' creation requires Supabase Storage API (not DB SQL). Enhanced storage policies documented; Edge Function uses service_role from secrets. Private access enforced via signed URLs (client never accesses public bucket URL).
