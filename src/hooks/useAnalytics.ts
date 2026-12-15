@@ -1,5 +1,6 @@
 import { useState, useEffect, useCallback } from "react";
 import { supabase } from "@/services/supabase";
+import type { FileRecord } from "@/types/supabase";
 
 export interface AnalyticsSnapshot {
   totalFiles: number;
@@ -28,7 +29,7 @@ export function useAnalytics() {
       const { data: files } = await supabase.from("files").select("id,name,file_type,size_bytes,folder_id,version").limit(200);
       const { data: folders } = await supabase.from("folders").select("id,name,parent_id").limit(100);
       const { data: profiles } = await supabase.from("profiles").select("id,role").limit(50);
-      const { data: reviews } = await supabase.from("reviews").select("id,file_id,rating,user_id").limit(200);
+      const { data: reviews } = await supabase.from("reviews").select("id,file_id,rating,user_id").limit(200) as { data: { id: string; file_id: string; rating: number; user_id: string }[] | null };
 
       const fileTypeCounts: { [k: string]: number } = {};
       let storageUsed = 0;
