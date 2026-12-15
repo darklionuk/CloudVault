@@ -1,4 +1,3 @@
-import { useState } from "react";
 import { ThumbsUp, Flag, Edit3, Trash2, Reply } from "lucide-react";
 import { Badge, RatingStars } from "@/components/ui";
 import type { ReviewItem } from "@/types";
