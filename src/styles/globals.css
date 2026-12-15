@@ -2,8 +2,27 @@
 @tailwind components;
 @tailwind utilities;
 
+/* ── Design tokens (Phase 02) ──────────────────────────────────────────
+   Dark theme is the default. ThemeProvider toggles the `dark` class on
+   <html>; Tailwind `dark:` variants resolve against it. */
 :root {
-  color-scheme: light dark;
+  color-scheme: light;
+  --cv-bg: #f8fafc;
+  --cv-surface: #ffffff;
+  --cv-border: #e2e8f0;
+  --cv-text: #0f172a;
+  --cv-text-muted: #64748b;
+  --cv-accent: #1d5ff5;
+}
+
+.dark {
+  color-scheme: dark;
+  --cv-bg: #020617;
+  --cv-surface: #0f172a;
+  --cv-border: #1e293b;
+  --cv-text: #f1f5f9;
+  --cv-text-muted: #94a3b8;
+  --cv-accent: #337dff;
 }
 
 html,
@@ -21,4 +40,57 @@ body {
     "Segoe UI",
     Roboto,
     sans-serif;
+}
+
+/* Smooth theme + layout transitions (disabled for reduced motion) */
+* {
+  transition-property: background-color, border-color, color, fill, stroke;
+  transition-duration: 150ms;
+  transition-timing-function: ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Custom scrollbars */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgb(100 116 139 / 0.4);
+  border-radius: 8px;
+  border: 2px solid transparent;
+  background-clip: content-box;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgb(100 116 139 / 0.65);
+  background-clip: content-box;
+}
+
+/* Skeleton shimmer */
+.skeleton-shimmer {
+  background: linear-gradient(
+    90deg,
+    rgb(148 163 184 / 0.15) 25%,
+    rgb(148 163 184 / 0.35) 50%,
+    rgb(148 163 184 / 0.15) 75%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.6s linear infinite;
+}
+
+/* Focus visibility */
+:focus-visible {
+  outline: 2px solid var(--cv-accent);
+  outline-offset: 2px;
 }
