@@ -1,6 +1,5 @@
 import { useState, useEffect, useCallback } from "react";
 import { supabase } from "@/services/supabase";
-import type { FileRecord, FolderItem } from "@/types";
 
 export interface AnalyticsSnapshot {
   totalFiles: number;

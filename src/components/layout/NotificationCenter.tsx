@@ -1,10 +1,10 @@
-import { Bell, CheckCircle2, Settings2 } from "lucide-react";
+import { Bell, Settings2 } from "lucide-react";
 import { Badge } from "@/components/ui";
 import { useNotifications } from "@/hooks/useNotifications";
 import { useState } from "react";
 
 export function NotificationCenter({ userId }: { userId?: string }) {
-  const { items, loading, markRead, markAllRead, dismiss } = useNotifications(userId);
+  const { items, loading, markRead, markAllRead } = useNotifications(userId);
   const unread = items.filter((n) => !n.read).length;
   const [open, setOpen] = useState(false);
 

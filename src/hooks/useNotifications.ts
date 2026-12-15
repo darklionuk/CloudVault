@@ -26,7 +26,7 @@ export function useNotifications(userId?: string) {
     } finally {
       setLoading(false);
     }
-  }, [userId]);
+  }, [userId]);  // dependency intentionally includes userId for RLS
 
   useEffect(() => { load(); }, [load]);
 
@@ -38,7 +38,7 @@ export function useNotifications(userId?: string) {
   const markAllRead = useCallback(async () => {
     await supabase.from("notifications").update({ read: true }).eq("user_id", userId ?? "");
     setItems((prev) => prev.map((n) => ({ ...n, read: true })));
-  }, [userId]);
+  }, [userId]);  // dependency intentionally includes userId for RLS
 
   const dismiss = useCallback((id: string) => {
     setItems((prev) => prev.filter((n) => n.id !== id));
