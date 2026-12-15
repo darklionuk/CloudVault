@@ -45,6 +45,8 @@ export interface FolderItem {
   modifiedAt: string;
   fileCount: number;
   sizeBytes: number;
+  folderColor?: string;
+  deletedAt?: string;
 }
 
 export interface ReviewItem {
