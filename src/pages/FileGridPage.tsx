@@ -1,5 +1,7 @@
 import { useState } from "react";
 import { LayoutGrid, List, Search } from "lucide-react";
+import { GlobalSearch } from "@/components/ui/GlobalSearch";
+import { useKeyboardShortcuts } from "@/hooks/useKeyboardShortcuts";
 import {
   FileCard,
   FileRow,
@@ -18,9 +20,9 @@ export function FileGridPage() {
   const [selected, setSelected] = useState<FileItem | null>(null);
   const [detailOpen, setDetailOpen] = useState(false);
   const [context, setContext] = useState<{ x: number; y: number; file: FileItem } | null>(null);
+  useKeyboardShortcuts(() => setGlobalOpen(true));
   const [search, setSearch] = useState("");
   const [globalOpen, setGlobalOpen] = useState(false);
-  useKeyboardShortcuts(() => setGlobalOpen(true));
 
   const files = previewFiles.filter(
     (f) => f.name.toLowerCase().includes(search.toLowerCase()) && !f.trashed,
@@ -34,7 +36,7 @@ export function FileGridPage() {
 
   return (
     <div className="space-y-4">
-      <GlobalSearch open={globalOpen} onClose={() => setGlobalOpen(false)} items={files.map(f => ({ id: f.id, type: "files" as const, name: f.name, meta: f.kind + " · " + (f.sizeBytes > 0 ? (f.sizeBytes/1024/1024).toFixed(1)+"MB" : "—"), folderName: f.folderId ?? "Root" }))} onSelect={(item) => { setSelected(files.find(x => x.id === item.id) || null); setDetailOpen(true); }} />
+      <GlobalSearch open={globalOpen} onClose={() => setGlobalOpen(false)} items={files.map(f => ({ id: f.id, type: "files" as const, name: f.name, meta: f.kind + " · " + (f.sizeBytes > 0 ? (f.sizeBytes/1024/1024).toFixed(1)+"MB" : "—"), folderName: f.folderId ?? "Root" }))} onSelect={(item: {id: string}) => { setSelected(files.find(x => x.id === item.id) || null); setDetailOpen(true); }} />
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <div>
           <Breadcrumb items={[{ label: "All Files", onClick: () => {} }]} />
