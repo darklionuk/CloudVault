@@ -2,7 +2,6 @@ import { useState, useCallback, useRef } from "react";
 import { supabase } from "@/services/supabase";
 import { useToast } from "@/hooks/useToast";
 import type { FileItem } from "@/types";
-import type { FileRecord } from "@/types/supabase";
 
 export interface UploadProgress {
   fileName: string;
@@ -99,10 +98,12 @@ export function useStorage() {
 
   const moveFile = useCallback(async (item: FileItem, newFolderId: string | null) => {
     try {
+      // eslint-disable-next-line @typescript-eslint/no-explicit-any
       const oldPath = (item as any).storage_path || `public/${item.folderId ?? "root"}/${item.name}`;
       const newPath = `public/${newFolderId || "root"}/${item.name}`;
       // Server-side move via storage rename (if supported) + DB update
       await supabase.storage.from("cloudvault-files").move(oldPath, newPath);
+      // eslint-disable-next-line @typescript-eslint/no-explicit-any
       await (supabase.from("files") as any).update({ folder_id: newFolderId, storage_path: newPath } as any).eq("id", item.id);
       push("success", "Moved", item.name);
     } catch (e) {
